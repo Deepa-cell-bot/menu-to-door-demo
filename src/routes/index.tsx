@@ -54,8 +54,8 @@ function Index() {
               Chef-Crafted Kitchen
             </p>
             <h1 className="mt-4 text-5xl font-semibold leading-[1.04] text-navy-foreground sm:text-6xl lg:text-7xl">
-              Wood-fired plates,{" "}
-              <em className="font-normal italic text-primary">served in moments.</em>
+              Fresh Food,{" "}
+              <em className="font-normal italic text-primary">Delivered Fast!</em>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-navy-foreground/85 sm:text-lg">
               Explore blistered sourdough pizzas, seared mains, and rich desserts crafted fresh for

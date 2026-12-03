@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- **Client-side cart persistence.** Keep cart items and the latest demo order in `CartProvider` (`src/lib/cart.tsx`) backed by `localStorage`, hydrated in `useEffect` to prevent SSR mismatches.
+- **Pure order & menu logic.** Keep currency math, cart mutations, checkout validation (`src/lib/cart-utils.ts`), and menu filtering (`src/lib/menu-data.ts`) in pure modules so UI routes stay lean and unit-testable.
+- **Static food photography.** Store generated menu and hero photos in `src/assets/` and import them as ES modules so Vite bundles them without broken paths.

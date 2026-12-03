@@ -1,94 +1,74 @@
-# Menu To Door Demo
+# 🍔 QuickBite – Food Ordering Website
 
-Build a modern food ordering website called
+**QuickBite** is a modern, responsive food ordering website that allows customers to explore food items, add their favourites to a cart, and place demo orders.
 
-"QuickBite".
+## 🚀 Features
 
-PURPOSE:
+- Browse food items with images, names, descriptions and prices
+- Search food items by name
+- Filter food items by category
+- Add items to the shopping cart
+- Increase or decrease item quantities
+- Remove items from the cart
+- Automatic price calculation
+- Customer details form at checkout
+- Order confirmation after placing a demo order
+- Responsive design for mobile and desktop
+- Cart data saved using local storage
 
-A platform where customers can explore food
+## 🎨 Design
 
-items and place demo orders.
+- Orange, cream and dark navy colour theme
+- Modern food cards
+- Attractive food photographs
+- Clean and user-friendly interface
 
-PAGES:
+## 🛠️ Technologies Used
 
-1. Home page
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- TanStack
 
-2. Food menu page
+## 💻 Run Locally
 
-3. Shopping cart
+Clone the repository:
 
-4. Checkout page
+```bash
+git clone https://github.com/Deepa-cell-bot/menu-to-door-demo.git
+```
 
-5. Order confirmation page
+Move into the project folder:
 
-FEATURES:
+```bash
+cd menu-to-door-demo
+```
 
-- Display food items with images, names and prices.
+Install dependencies:
 
-- Add food items to cart.
+```bash
+npm install
+```
 
-- Increase and decrease item quantities.
+Start the development server:
 
-- Remove items from cart.
-
-- Calculate the total price automatically.
-
-- Search food items by name.
-
-- Filter food by category.
-
-- Collect customer details during checkout.
-
-- Display an order confirmation after checkout.
-
-DESIGN:
-
-Use orange, cream and dark navy colours.
-
-Create a premium restaurant-style design.
-
-Use attractive food photographs.
-
-Add modern cards, rounded corners and smooth
-
-animations.
-
-Make it responsive for mobile and desktop.
-
-TECHNICAL:
-
-- All buttons must work.
-
-- Navigation must work.
-
-- Shopping cart must work correctly.
-
-- Save cart data using local storage.
-
-- Use sample food data.
-
-- Do not include real payment processing.
-
-Build a complete and functional application.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2b802d2b-ad2a-4086-b3aa-3273da28e986).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+```bash
 npm run dev
 ```
+
+## 💳 Payment Information
+
+This is a demonstration project. It does not process real payments.
+
+## 👩‍💻 Developer
+
+Created by **Deepa V.**
+
+## 📂 GitHub Repository
+
+https://github.com/Deepa-cell-bot/menu-to-door-demo
+
+## 🌐 Live Demo
+
+Live deployment link will be added here after publishing.

@@ -30,37 +30,39 @@ export function DishCard({ dish }: { dish: DishCardItem }) {
 
   return (
     <article className="dish-card group flex flex-col overflow-hidden">
-      <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
         <img
           src={dish.image}
           alt={dish.name}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
+        <span className="absolute top-3 left-3 rounded-full bg-navy/85 px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-navy-foreground backdrop-blur-sm">
+          {dish.category}
+        </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-xl font-semibold leading-snug text-foreground">{dish.name}</h3>
-          <span className="shrink-0 text-base font-semibold tabular-nums text-primary">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="text-xl font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-primary">
+          {dish.name}
+        </h3>
+
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+          {dish.description}
+        </p>
+
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/75 pt-4">
+          <span className="text-lg font-semibold tabular-nums text-foreground">
             {formatPrice(dish.price)}
-          </span>
-        </div>
-
-        <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{dish.description}</p>
-
-        <div className="flex items-center justify-between gap-3 pt-2">
-          <span className="text-xs font-medium tracking-wide uppercase text-muted-foreground">
-            {dish.category}
           </span>
 
           {inCart ? (
-            <div className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary p-1">
+            <div className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/90 p-1 shadow-xs">
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-full"
+                className="h-7 w-7 rounded-full hover:bg-card"
                 onClick={() => decreaseQuantity(dish.id)}
                 aria-label={`Decrease quantity of ${dish.name}`}
               >

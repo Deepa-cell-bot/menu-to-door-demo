@@ -10,11 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-[var(--shadow-cta)] hover:bg-primary-deep",
-        navy: "bg-navy text-navy-foreground shadow-sm hover:bg-navy-muted",
+          "bg-primary text-primary-foreground shadow-[var(--shadow-cta)] hover:bg-primary-deep hover:-translate-y-0.5",
+        navy: "bg-navy text-navy-foreground shadow-sm hover:bg-primary hover:text-primary-foreground",
         hero: "bg-primary text-primary-foreground shadow-[var(--shadow-cta)] hover:bg-primary-deep hover:-translate-y-0.5",
         heroOutline:
-          "border border-navy-foreground/35 bg-navy/35 text-navy-foreground backdrop-blur-sm hover:bg-navy-foreground/15",
+          "border border-navy-foreground/35 bg-navy/40 text-navy-foreground backdrop-blur-md hover:border-navy-foreground/60 hover:bg-navy-foreground/15",
+        navyOutline:
+          "border border-navy-foreground/25 bg-transparent text-navy-foreground hover:border-navy-foreground/50 hover:bg-navy-muted",
         pill: "border border-border bg-card text-foreground hover:border-primary/50 hover:bg-accent",
         pillActive: "border border-navy bg-navy text-navy-foreground shadow-sm",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",

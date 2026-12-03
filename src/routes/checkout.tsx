@@ -70,38 +70,44 @@ function CheckoutPage() {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
-      <Link
-        to="/cart"
-        className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Cart
-      </Link>
-
-      <h1 className="text-4xl font-semibold text-foreground sm:text-5xl">Checkout</h1>
-      <p className="mt-2 text-base text-muted-foreground">
-        Enter your delivery details to place a demo order. No payment information is required.
-      </p>
-
-      {!hydrated ? (
-        <div className="surface-panel mt-8 p-10 text-center text-muted-foreground">
-          Loading checkout...
-        </div>
-      ) : items.length === 0 ? (
-        <div className="surface-panel mt-8 px-6 py-14 text-center">
-          <h2 className="text-2xl font-semibold text-foreground">No items to check out</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Add dishes from our menu before completing your order details.
+    <div>
+      <div className="border-b border-navy-muted bg-navy text-navy-foreground">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+          <Link
+            to="/cart"
+            className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-navy-foreground/75 transition-colors hover:text-primary"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to Cart
+          </Link>
+          <h1 className="text-4xl font-semibold text-navy-foreground sm:text-5xl">
+            Demo <em className="font-normal italic text-primary">Checkout</em>
+          </h1>
+          <p className="mt-2.5 text-base text-navy-foreground/75">
+            Enter your delivery details to place a demo order. No payment information is required.
           </p>
-          <Button asChild size="lg" className="mt-6">
-            <Link to="/menu">Explore Menu</Link>
-          </Button>
         </div>
-      ) : (
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
-          <form onSubmit={handleSubmit} noValidate className="surface-panel space-y-6 p-6 sm:p-8">
-            <h2 className="text-2xl font-semibold text-foreground">Delivery Details</h2>
+      </div>
+
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+        {!hydrated ? (
+          <div className="surface-panel p-10 text-center text-muted-foreground">
+            Loading checkout...
+          </div>
+        ) : items.length === 0 ? (
+          <div className="surface-panel px-6 py-14 text-center">
+            <h2 className="text-2xl font-semibold text-foreground">No items to check out</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Add dishes from our menu before completing your order details.
+            </p>
+            <Button asChild size="lg" className="mt-6">
+              <Link to="/menu">Explore Menu</Link>
+            </Button>
+          </div>
+        ) : (
+          <div className="grid gap-8 lg:grid-cols-[1fr_380px] lg:items-start">
+            <form onSubmit={handleSubmit} noValidate className="surface-panel space-y-6 p-6 sm:p-8">
+              <h2 className="text-2xl font-semibold text-foreground">Delivery Details</h2>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-2 sm:col-span-2">
@@ -192,47 +198,55 @@ function CheckoutPage() {
               Demo checkout only — no payment card is requested or charged.
             </div>
 
-            <Button type="submit" size="lg" className="w-full sm:w-auto">
-              <CheckCircle2 className="h-4 w-4" />
-              Place Demo Order ({formatPrice(total)})
-            </Button>
-          </form>
+              <Button type="submit" size="lg" className="w-full sm:w-auto">
+                <CheckCircle2 className="h-4 w-4" />
+                Place Demo Order ({formatPrice(total)})
+              </Button>
+            </form>
 
-          <aside className="surface-panel p-6 lg:sticky lg:top-24">
-            <h2 className="text-2xl font-semibold text-foreground">Order Summary</h2>
-            <ul className="mt-5 divide-y divide-border">
-              {items.map((item) => (
-                <li key={item.id} className="flex items-center justify-between gap-3 py-3 text-sm">
-                  <div className="min-w-0">
-                    <p className="truncate font-medium text-foreground">{item.name}</p>
-                    <p className="text-xs text-muted-foreground">Qty {item.quantity}</p>
-                  </div>
-                  <span className="shrink-0 font-medium tabular-nums text-foreground">
-                    {formatPrice(item.price * item.quantity)}
+            <aside className="navy-panel p-6 sm:p-7 lg:sticky lg:top-24">
+              <h2 className="text-2xl font-semibold text-navy-foreground">Order Summary</h2>
+              <ul className="mt-5 divide-y divide-navy-muted">
+                {items.map((item) => (
+                  <li key={item.id} className="flex items-center justify-between gap-3 py-3.5 text-sm">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-11 w-14 shrink-0 rounded-lg object-cover"
+                      />
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-navy-foreground">{item.name}</p>
+                        <p className="text-xs text-navy-foreground/70">Qty {item.quantity}</p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 font-medium tabular-nums text-navy-foreground">
+                      {formatPrice(item.price * item.quantity)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-4 space-y-2.5 border-t border-navy-muted pt-4 text-sm">
+                <div className="flex justify-between text-navy-foreground/75">
+                  <span>Subtotal</span>
+                  <span className="tabular-nums text-navy-foreground">{formatPrice(subtotal)}</span>
+                </div>
+                <div className="flex justify-between text-navy-foreground/75">
+                  <span>Delivery</span>
+                  <span className="tabular-nums text-navy-foreground">
+                    {deliveryFee === 0 ? "Free" : formatPrice(deliveryFee)}
                   </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
-              <div className="flex justify-between text-muted-foreground">
-                <span>Subtotal</span>
-                <span className="tabular-nums text-foreground">{formatPrice(subtotal)}</span>
+                </div>
+                <div className="flex justify-between border-t border-navy-muted pt-3.5 text-base font-semibold text-navy-foreground">
+                  <span>Total</span>
+                  <span className="text-2xl tabular-nums text-primary">{formatPrice(total)}</span>
+                </div>
               </div>
-              <div className="flex justify-between text-muted-foreground">
-                <span>Delivery</span>
-                <span className="tabular-nums text-foreground">
-                  {deliveryFee === 0 ? "Free" : formatPrice(deliveryFee)}
-                </span>
-              </div>
-              <div className="flex justify-between border-t border-border pt-3 text-base font-semibold text-foreground">
-                <span>Total</span>
-                <span className="text-xl tabular-nums text-primary">{formatPrice(total)}</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-      )}
-    </section>
+            </aside>
+          </div>
+        )}
+      </section>
+    </div>
   );
 }

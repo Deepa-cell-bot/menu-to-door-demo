@@ -1,10 +1,16 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import heroTableImg from "@/assets/hero-table.jpg";
 import { DishCard } from "@/components/DishCard";
 import { Button } from "@/components/ui/button";
 import { FREE_DELIVERY_THRESHOLD } from "@/lib/cart-utils";
-import { MENU_CATEGORIES, MENU_ITEMS } from "@/lib/menu-data";
+import {
+  filterMenuItems,
+  MENU_CATEGORIES,
+  MENU_ITEMS,
+  type MenuCategory,
+} from "@/lib/menu-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,58 +34,69 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const FEATURED_DISHES = MENU_ITEMS.filter((item) => item.featured);
 const BROWSE_CATEGORIES = MENU_CATEGORIES.filter((cat) => cat !== "All");
 const CATEGORY_BLURBS: Record<(typeof BROWSE_CATEGORIES)[number], string> = {
-  Mains: "Seared fillets & seared wagyu",
+  Mains: "Seared fillets & wagyu burgers",
   "Wood-Fired": "Blistered pies & artisan pasta",
   Starters: "Bright plates to share",
   Desserts: "Warm chocolate & espresso",
 };
 
 function Index() {
+  const [selectedCategory, setSelectedCategory] = useState<MenuCategory>("All");
+  const visibleDishes = filterMenuItems(MENU_ITEMS, "", selectedCategory);
+
+  function scrollToMenu(event: React.MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    document.getElementById("food-menu")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   return (
-    <div>
-      <section className="relative flex min-h-[580px] flex-col justify-between overflow-hidden bg-navy sm:min-h-[640px] lg:min-h-[690px]">
+    <div className="bg-background">
+      <section className="relative flex min-h-[620px] flex-col justify-between overflow-hidden bg-navy sm:min-h-[680px] lg:min-h-[750px]">
         <img
           src={heroTableImg}
           alt="QuickBite chef-crafted dishes spread across a candlelit restaurant table"
-          className="absolute inset-0 h-full w-full object-cover object-center scale-[1.01]"
+          className="animate-hero-settle absolute inset-0 h-full w-full object-cover object-center"
         />
         <div className="hero-overlay absolute inset-0" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 pt-20 pb-14 sm:px-6 sm:pt-28 sm:pb-16">
-          <div className="max-w-2xl animate-fade-up">
-            <p className="text-xs font-semibold tracking-[0.24em] uppercase text-primary">
-              Chef-Crafted Kitchen
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-4 pt-20 pb-16 sm:px-6 sm:pt-28 sm:pb-20">
+          <div className="max-w-2xl">
+            <p className="animate-fade-up text-xs font-semibold tracking-[0.24em] uppercase text-primary">
+              Freshly Prepared &amp; Delivered
             </p>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1.04] text-navy-foreground sm:text-6xl lg:text-7xl">
-              Fresh Food,{" "}
-              <em className="font-normal italic text-primary">Delivered Fast!</em>
+            <h1 className="animate-fade-up mt-4 text-5xl font-semibold leading-[1.03] text-navy-foreground sm:text-6xl lg:text-[4.5rem]">
+              Cravings?{" "}
+              <em className="font-normal italic text-primary">We&apos;ve Got You Covered!</em>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-navy-foreground/85 sm:text-lg">
-              Explore blistered sourdough pizzas, seared mains, and rich desserts crafted fresh for
-              effortless ordering.
+            <p className="animate-fade-up-delay-1 mt-6 max-w-xl text-lg leading-relaxed text-navy-foreground/90 sm:text-xl">
+              Delicious meals, delivered fresh to your doorstep.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Button asChild variant="hero" size="lg">
-                <Link to="/menu">
+            <div className="animate-fade-up-delay-2 mt-10 flex flex-wrap items-center gap-4">
+              <Button
+                asChild
+                variant="hero"
+                size="lg"
+                className="h-13 px-8 text-base font-semibold hover:shadow-[var(--shadow-cta-hover)]"
+              >
+                <a href="#food-menu" onClick={scrollToMenu}>
                   Explore Menu
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                  <ArrowDown className="h-4 w-4" />
+                </a>
               </Button>
-              <Button asChild variant="heroOutline" size="lg">
+              <Button asChild variant="heroOutline" size="lg" className="h-13 px-7 text-base">
                 <Link to="/cart">View Cart</Link>
               </Button>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 border-t border-navy-foreground/15 bg-navy/55 backdrop-blur-md">
+        <div className="relative z-10 border-t border-navy-foreground/15 bg-navy/65 backdrop-blur-md">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 px-4 py-4 text-sm text-navy-foreground/85 sm:grid-cols-3 sm:gap-6 sm:px-6">
             <p>
-              <span className="font-semibold text-primary">Wood-Fired</span> — Blistered to order
-              in small batches
+              <span className="font-semibold text-primary">Made Fresh</span> — Cooked to order in
+              our kitchen
             </p>
             <p>
               <span className="font-semibold text-primary">{MENU_ITEMS.length} Dishes</span> —
@@ -93,7 +110,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="border-b border-border/80 bg-cream-deep/65 py-16 sm:py-20">
+      <section className="border-b border-border/80 bg-cream-deep/75 py-16 sm:py-22">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -156,11 +173,11 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section id="food-menu" className="scroll-mt-24 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-              Signature Dishes
+              Our Food Menu
             </h2>
             <p className="mt-2 text-base text-muted-foreground">
               Guest favorites straight from our wood-fired oven and grill.
@@ -168,14 +185,38 @@ function Index() {
           </div>
           <Button asChild variant="outline">
             <Link to="/menu">
-              Full Menu
+              Full Menu &amp; Search
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURED_DISHES.map((dish) => (
+        <div
+          role="tablist"
+          aria-label="Filter homepage menu by category"
+          className="mt-8 flex flex-wrap items-center gap-2"
+        >
+          {MENU_CATEGORIES.map((category) => {
+            const active = selectedCategory === category;
+            return (
+              <Button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                variant={active ? "navy" : "pill"}
+                size="sm"
+                className="h-9 px-4 text-xs font-semibold"
+                onClick={() => setSelectedCategory(category)}
+              >
+                {category}
+              </Button>
+            );
+          })}
+        </div>
+
+        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleDishes.map((dish) => (
             <DishCard key={dish.id} dish={dish} />
           ))}
         </div>

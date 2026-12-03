@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import heroTableImg from "@/assets/hero-table.jpg";
+import { CategoryFilterBar } from "@/components/CategoryFilterBar";
 import { DishCard } from "@/components/DishCard";
 import { Button } from "@/components/ui/button";
 import { FREE_DELIVERY_THRESHOLD } from "@/lib/cart-utils";
@@ -191,31 +192,14 @@ function Index() {
           </Button>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter homepage menu by category"
-          className="mt-8 flex flex-wrap items-center gap-2"
-        >
-          {MENU_CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
-            return (
-              <Button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                variant={active ? "navy" : "pill"}
-                size="sm"
-                className="h-9 px-4 text-xs font-semibold"
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </Button>
-            );
-          })}
-        </div>
+        <CategoryFilterBar
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          ariaLabel="Filter homepage menu by category"
+          className="mt-8"
+        />
 
-        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleDishes.map((dish) => (
             <DishCard key={dish.id} dish={dish} />
           ))}

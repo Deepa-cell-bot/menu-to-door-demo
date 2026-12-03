@@ -235,8 +235,16 @@
   &:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-card-hover);
-    border-color: color-mix(in oklab, var(--primary) 38%, var(--border));
+    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
   }
+}
+
+@utility dish-image-scrim {
+  background: linear-gradient(
+    180deg,
+    oklch(0.14 0.05 258 / 0%) 55%,
+    oklch(0.14 0.05 258 / 38%) 100%
+  );
 }
 
 @utility hero-overlay {

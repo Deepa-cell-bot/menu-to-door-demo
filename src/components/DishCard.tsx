@@ -37,24 +37,34 @@ export function DishCard({ dish }: { dish: DishCardItem }) {
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
+        <div className="dish-image-scrim pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
         <span className="absolute top-3 left-3 rounded-full bg-navy/85 px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-navy-foreground backdrop-blur-sm">
           {dish.category}
         </span>
+        {inCart && (
+          <span className="absolute top-3 right-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold tabular-nums text-primary-foreground shadow-[var(--shadow-cta)]">
+            {inCart.quantity} in cart
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="text-xl font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-primary">
-          {dish.name}
-        </h3>
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-xl font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-primary">
+            {dish.name}
+          </h3>
+        </div>
 
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
           {dish.description}
         </p>
 
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-border/75 pt-4">
-          <span className="text-lg font-semibold tabular-nums text-foreground">
-            {formatPrice(dish.price)}
-          </span>
+          <div className="flex flex-col">
+            <span className="text-xl font-bold tracking-tight tabular-nums text-foreground">
+              {formatPrice(dish.price)}
+            </span>
+          </div>
 
           {inCart ? (
             <div className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/90 p-1 shadow-xs">
@@ -62,7 +72,7 @@ export function DishCard({ dish }: { dish: DishCardItem }) {
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="h-7 w-7 rounded-full hover:bg-card"
+                className="h-8 w-8 rounded-full hover:bg-card"
                 onClick={() => decreaseQuantity(dish.id)}
                 aria-label={`Decrease quantity of ${dish.name}`}
               >
@@ -73,9 +83,9 @@ export function DishCard({ dish }: { dish: DishCardItem }) {
               </span>
               <Button
                 type="button"
-                variant="navy"
+                variant="default"
                 size="icon"
-                className="h-7 w-7 rounded-full"
+                className="h-8 w-8 rounded-full shadow-none hover:translate-y-0"
                 onClick={() => increaseQuantity(dish.id)}
                 aria-label={`Increase quantity of ${dish.name}`}
               >
@@ -83,8 +93,14 @@ export function DishCard({ dish }: { dish: DishCardItem }) {
               </Button>
             </div>
           ) : (
-            <Button type="button" variant="navy" size="sm" onClick={handleAdd}>
-              <Plus className="h-3.5 w-3.5" />
+            <Button
+              type="button"
+              variant="default"
+              size="sm"
+              className="h-9 px-4 font-semibold"
+              onClick={handleAdd}
+            >
+              <Plus className="h-4 w-4" />
               Add to cart
             </Button>
           )}
